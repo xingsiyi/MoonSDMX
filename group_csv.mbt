@@ -1,5 +1,5 @@
 ///|
-/// Write selected non-observation attributes as partial-key Information rows.
+/// Write one Information row per populated partial key, combining its attributes.
 pub fn DataMessage::encode_grouped_csv2(
   self : DataMessage,
 ) -> String raise SdmxError {
@@ -18,24 +18,36 @@ pub fn DataMessage::encode_grouped_csv2(
     structure.dimensions.length() +
     structure.measures.length()
   let partial : Array[Bool] = []
+  let groups : Map[String, Array[String]] = Map([])
   for i, component in structure.attributes {
     let positions = attachment_positions(structure, component)
     let scoped = positions.length() < structure.dimensions.length()
     partial.push(scoped)
     if scoped {
       for item in self.dataset.attached_values(component.id) {
-        if rows.length() - 1 >= structure.limits.max_rows {
-          raise Limit(resource="CSV rows", maximum=structure.limits.max_rows)
+        let key = Array::make(structure.dimensions.length(), "")
+        for (dimension, value) in item.key {
+          key[structure.positions[dimension]] = value
         }
-        let row = Array::make(header.length(), "")
-        for j, value in prefix {
-          row[j] = value
-        }
-        for (d, value) in item.key {
-          row[3 + structure.positions[d]] = value
+        let token = framed_key(key)
+        let row = match groups.get(token) {
+          Some(row) => row
+          None => {
+            if rows.length() - 1 >= structure.limits.max_rows {
+              raise Limit(
+                resource="CSV rows",
+                maximum=structure.limits.max_rows,
+              )
+            }
+            let row = prefix.copy()
+            row.append(key)
+            row.append(Array::make(header.length() - row.length(), ""))
+            groups[token] = row
+            rows.push(row)
+            row
+          }
         }
         row[attr_start + i] = item.value
-        rows.push(row)
       }
     }
   }

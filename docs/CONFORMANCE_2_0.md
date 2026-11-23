@@ -39,3 +39,7 @@ python scripts/verify_standard_exchange.py _build/native/debug/build/cmd/moonsdm
 \`\`\`
 
 上面的验证脚本也支持 \`--schemas PATH\`，传入固定提交的官方 JSON 规范检出目录，并安装 Python \`jsonschema\`。脚本验证两种输入产生同一输出，检查 JSON 与 CSV 重写，拒绝组键掩码错误、越界索引、冲突值和与 DSD 不一致的适用度量。Python 只用于测试。
+
+## 本期 CSV 组行验收
+
+带相同部分键的属性写入同一行。例如 AREA=A 的单行可同时携带 POWER_UNIT=kW 和 ENERGY_UNIT=kWh。外部 DSD 仍分别指定两项属性适用的度量。只有一条观测和一条组行时，输出能满足两行预算，回读后观测及属性完全一致。此项与原有标准 JSON／CSV 对照和完整符合性目标一同验收。

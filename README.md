@@ -146,3 +146,9 @@ moon run --target native cmd/moonsdmx -- reencode-json2 MESSAGE.json msg DEMO 20
 ## November additions
 
 Use `Dataset::attached_values` to enumerate distinct attribute scopes and `attached_value` to look up units by their declared dimensions. `encode_grouped_csv2` writes partial-key Information rows and then full observations. An external DSD supplies scope and measure applicability when these files are read. `DataMessage::select` preserves and reindexes surviving observation annotations. Standalone group values, group annotations and partial-key mutations remain tracked in the compatibility plan.
+
+## 本期交付复核
+
+数据交换围绕 DSD 的维度组、度量适用范围和附着属性验收。CSV 按部分键输出组属性时，同一个键只写一行。功率单位与电量单位可以放在同一组行，各自仍由 DSD 绑定到指定度量。行数预算按实际写出的行计算。
+
+四个后端各通过 82 项回归，八个示例及标准 JSON／CSV 2.0.0 交换验证通过。当前测试覆盖两份 DSD、三个有序数据集／动作、组单位和度量属性、双向重写与非法索引拒绝。完整符合性目标和独立组、组注释等未覆盖范围详见 [验收矩阵](docs/CONFORMANCE_2_0.md)。
