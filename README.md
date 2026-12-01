@@ -6,7 +6,7 @@
 
 ## 当前状态
 
-版本 `0.2.0`，模块 `xingsiyi/moonsdmx`，MIT 许可证；[公开仓库](https://github.com/xingsiyi/MoonSDMX) · [Mooncakes](https://mooncakes.io/docs/xingsiyi/moonsdmx) · [Linux/Windows CI](https://github.com/xingsiyi/MoonSDMX/actions)。CI 固定 compiler/core 0.10.20+65efd5b93。
+版本 `0.2.0`，模块 `xingsiyi/moonsdmx`，MIT 许可证；[公开仓库](https://github.com/xingsiyi/MoonSDMX) · [Mooncakes](https://mooncakes.io/docs/xingsiyi/moonsdmx) · [Linux/Windows CI](https://github.com/xingsiyi/MoonSDMX/actions)。CI 固定 compiler/core 1.0.0-rc1+3c0520448。
 
 ## 完整符合性目标与复审增量
 
@@ -42,7 +42,7 @@ StructureMessage 是明确范围的数据校验投影，不是完整 Registry �
 
 ## 构建与运行
 
-验证环境：`moonc v0.10.20`、`moon 0.1.20261104`；仅依赖 core 和 `moonbitlang/x@0.4.49`。
+验证环境：`moonc v1.0.0-rc1`、`moon 0.1.20261126`；仅依赖 core 和 `moonbitlang/x@0.4.49`。
 
 ```sh
 moon update
@@ -156,3 +156,7 @@ Use `Dataset::attached_values` to enumerate distinct attribute scopes and `attac
 ## 验收复核（2026-11-30）
 
 本次源码在四后端各通过 82 项测试及八个示例，标准 JSON／CSV 交换及缓存 ECB 文件往返通过。0.2.0 可安装运行其标准示例，主分支另含组／度量附着增量。独立组值、复杂元数据和部分更新等完整 2.0.0 验收项继续按符合性矩阵完成；当前测试结果覆盖矩阵中已实现部分。
+
+## 工具链复核（2026-12-01）
+
+源码与 CI 固定 compiler/Core 为 1.0.0-rc1+3c0520448，CLI 与运行器为 0.1.20261126。Native、JS、Wasm、Wasm-GC 各通过 83 项测试，严格检查、构建、示例、格式、API 和打包检查通过。JSON 的 24 层输入限制改为解析前扫描，补测深度边界、转义字符串与重复键拒绝；固定官方 schema 和缓存 ECB 文件复验通过。 当前源码与既有发行版本的差异继续按上面的交付说明跟踪。

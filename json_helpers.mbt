@@ -1,9 +1,9 @@
 ///|
 fn parse_bounded_json(text : String, limits : Limits) -> Json raise SdmxError {
   check_text(text, limits, "JSON text")
+  check_json_depth(text)
   let value = @json.parse(
     text[:],
-    max_nesting_depth=24,
     reject_duplicate_keys=true,
     preserve_number_repr=true,
   ) catch {
@@ -35,6 +35,35 @@ fn parse_bounded_json(text : String, limits : Limits) -> Json raise SdmxError {
     }
   }
   value
+}
+
+///|
+// Core's nesting-depth argument is deprecated. Keep the input limit before
+// constructing the JSON tree, ignoring delimiters inside escaped strings.
+fn check_json_depth(text : String) -> Unit raise SdmxError {
+  let mut depth = 0
+  let mut quoted = false
+  let mut escaped = false
+  for c in text {
+    if quoted {
+      if escaped {
+        escaped = false
+      } else if c == '\\' {
+        escaped = true
+      } else if c == '"' {
+        quoted = false
+      }
+    } else if c == '"' {
+      quoted = true
+    } else if c == '[' || c == '{' {
+      depth += 1
+      if depth > 24 {
+        raise Limit(resource="JSON nesting depth", maximum=24)
+      }
+    } else if c == ']' || c == '}' {
+      depth -= 1
+    }
+  }
 }
 
 ///|

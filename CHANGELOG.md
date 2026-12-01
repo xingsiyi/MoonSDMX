@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — 2026-12-01
+
+- Pin compiler and Core to 1.0.0-rc1+3c0520448 on Linux and Windows.
+- JSON 的 24 层输入限制改为解析前扫描，补测深度边界、转义字符串与重复键拒绝；固定官方 schema 和缓存 ECB 文件复验通过。
+
 ## Unreleased - 2026-11-18
 
 - Resolve fixed DSD dimension groups and attribute-to-measure relationships.
